@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Plan Estratégico y Financiero - Proyecto La Guita del Grupo Estevez & Orleans Borbón</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --brand-aristocratic: #8c7643; /* Oro viejo / Orleans Borbón */
+            --brand-guita: #2d5016;      /* Verde oliva / Bodega La Guita del Grupo Estevez */
+            --bg-light: #f8fafc;
+            --text-dark: #334155;
+            --border-color: #e2e8f0;
+            --accent-red: #991b1b;
+            --hilton-blue: #002f6c;
+            --usd-green: #15803d;
+            --bg-dark: #0b0c10;
+            --card-bg: #11141a;
+            --accent-gold: #c5a059;
+            --text-muted: #9ca3af;
+            --success-green: #10b981;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Contenedor principal */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sección de video */
+        .video-section {
+            width: 100%;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background-color: #000;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-fallback {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--brand-aristocratic) 100%);
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            padding: 30px 20px 20px;
+            color: white;
+        }
+
+        .video-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .video-description {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Logo Flotante */
+        .floating-logo {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .floating-logo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .floating-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Botón de idioma */
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--brand-aristocratic);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .language-toggle:hover {
+            background: #614e25;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px double var(--brand-aristocratic);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--brand-aristocratic);
+            font-style: italic;
+            margin: 0;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 5px solid var(--brand-aristocratic);
+            padding-left: 15px;
+            margin-top: 45px;
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            margin-top: 35px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .blockquote {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            border-left: 4px solid var(--brand-aristocratic);
+        }
+
+        .alert-scarcity {
+            background-color: #ffffff;
+            border: 2px dashed var(--brand-aristocratic);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 6px;
+        }
+
+        /* KPI Cards */
+        .grid-kpis {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-kpis { grid-template-columns: 1fr 1fr 1fr 1fr; }
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-bottom: 4px solid var(--brand-aristocratic);
+        }
+
+        .kpi-card.usd { border-bottom: 4px solid var(--usd-green); }
+        .kpi-card.highlight { border-bottom: 4px solid var(--accent-red); }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .kpi-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        /* Gráfico de Canales */
+        .channel-distribution {
+            display: flex;
+            margin: 30px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .channel-hilton { background-color: var(--brand-aristocratic); width: 20%; padding: 15px 5px; }
+        .channel-web { background-color: #3b82f6; width: 30%; padding: 15px 5px; }
+        .channel-emerging { background-color: var(--accent-red); width: 50%; padding: 15px 5px; }
+
+        /* Split de Marcas */
+        .brand-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .brand-split { grid-template-columns: 1fr 1fr; }
+        }
+
+        .brand-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        .brand-card.orleans { border-top: 5px solid var(--brand-aristocratic); }
+        .brand-card.guita { border-top: 5px solid var(--brand-guita); }
+
+        .title-orleans { color: var(--brand-aristocratic); font-weight: bold; text-transform: uppercase; }
+        .title-guita { color: var(--brand-guita); font-weight: bold; text-transform: uppercase; }
+
+        /* Imágenes de botellas */
+        .bottle-showcase {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        @media (min-width: 768px) {
+            .bottle-showcase { grid-template-columns: 1fr 1fr; }
+        }
+
+        .bottle-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .bottle-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .bottle-image {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .bottle-info {
+            padding: 20px;
+        }
+
+        .bottle-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .bottle-description {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Tablas */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: #ffffff;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 14px 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        tr:nth-child(even) { background-color: var(--bg-light); }
+        .row-orleans { border-left: 4px solid var(--brand-aristocratic); }
+        .row-guita { border-left: 4px solid var(--brand-guita); }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-aristocratic { background-color: #f5f1e6; color: #614e25; border: 1px solid var(--brand-aristocratic); }
+        .badge-guita { background-color: #e8f5e9; color: #1b5e20; border: 1px solid var(--brand-guita); }
+        .badge-usd { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .badge-hilton { background-color: #e0eafd; color: var(--hilton-blue); border: 1px solid var(--hilton-blue); }
+
+        .price-box {
+            background-color: var(--bg-light);
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .footer-text p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .footer-text .copyright {
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .footer-logo {
+            width: 140px; /* Tamaño optimizado para la proporción del logo corporativo */
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* Ocultar elementos por idioma */
+        .lang-es { display: block; }
+        .lang-en { display: none; }
+
+        body.en .lang-es { display: none; }
+        body.en .lang-en { display: block; }
+
+        /* Animación suave */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Sección Legacy Box */
+        .legacy-section {
+            background: linear-gradient(180deg, #ffffff 0%, var(--bg-light) 100%);
+            border-radius: 12px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .legacy-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .legacy-header h2 {
+            color: var(--brand-aristocratic);
+            border: none;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .legacy-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .legacy-table-container {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .legacy-table th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--border-color);
+            text-align: center;
+        }
+
+        .legacy-table th:first-child {
+            text-align: left;
+        }
+
+        .legacy-table td {
+            padding: 18px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .legacy-table td:first-child {
+            text-align: left;
+        }
+
+        .legacy-table tr:hover {
+            background-color: rgba(140, 118, 67, 0.05);
+        }
+
+        .row-total {
+            background-color: rgba(140, 118, 67, 0.08) !important;
+            font-weight: bold;
+        }
+
+        .financial-note {
+            background-color: rgba(21, 128, 61, 0.05);
+            border-left: 4px solid var(--usd-green);
+            padding: 15px;
+            border-radius: 0 4px 4px 0;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .highlight-gold {
+            color: var(--brand-aristocratic);
+            font-weight: bold;
+        }
+
+        /* Sección Génesis */
+        .genesis-section {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .genesis-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        @media (min-width: 768px) {
+            .genesis-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .genesis-block {
+            border-left: 3px solid var(--brand-aristocratic);
+            padding-left: 20px;
+        }
+
+        /* Destacado Manzanilla */
+        .manzanilla-highlight {
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.1) 0%, rgba(140, 118, 67, 0.05) 100%);
+            border: 1px solid var(--brand-guita);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .manzanilla-badge {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--brand-guita);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Botón de reproducción del video */
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 25px solid var(--brand-aristocratic);
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            margin-left: 5px;
+        }
+
+        .video-container.paused .play-button {
+            display: flex;
+        }
+
+        .video-container.playing .play-button {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<button class="language-toggle" onclick="toggleLanguage()">🌐 ES/EN</button>
+
+<div class="floating-logo">
+    <img src="images/logoorleans.png" alt="Orleans Borbón Logo">
+</div>
+
+<!-- SECCIÓN DE VIDEO -->
+<div class="main-content">
+    <div class="video-section">
+        <div class="video-container paused" id="videoContainer">
+            <video id="mainVideo" preload="metadata">
+                <source src="video/boxluxe.mp4" type="video/mp4">
+                <div class="video-fallback">
+                    <div>
+                        <p style="margin-bottom: 10px;">📹 Video no disponible</p>
+                        <p style="font-size: 0.9rem; opacity: 0.8;">Tu navegador no soporta la reproducción de video.</p>
+                    </div>
+                </div>
+            </video>
+            <div class="play-button" onclick="playVideo()"></div>
+            <div class="video-overlay">
+                <h3 class="video-title lang-es">Orleans Borbón: Herencia y Exclusividad</h3>
+                <h3 class="video-title lang-en">Orleans Borbón: Heritage and Exclusivity</h3>
+                <p class="video-description lang-es">Descubre la esencia de nuestros destilados premium y la experiencia única de nuestro hotel Hilton.</p>
+                <p class="video-description lang-en">Discover the essence of our premium spirits and the unique experience of our Hilton hotel.</p>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h1 class="lang-es">Master Plan Estratégico: Operación Sanlúcar 2026</h1>
+        <h1 class="lang-en">Strategic Master Plan: Sanlúcar Operation 2026</h1>
+        <p class="lang-es">Proyecto Integrado de Adquisición de Activos, Desarrollo Hotelero Hilton e Internacionalización de Marcas de Culto</p>
+        <p class="lang-en">Integrated Project of Asset Acquisition, Hilton Hotel Development and Internationalization of Cult Brands</p>
+    </header>
+
+    <!-- SECCIÓN 1 -->
+    <section>
+        <h2 class="lang-es">1. Resumen Ejecutivo del Proyecto (Métricas de Entrada)</h2>
+        <h2 class="lang-en">1. Project Executive Summary (Entry Metrics)</h2>
+        <p class="lang-es">Inversión de capital integral destinada a la adquisición unificada del complejo bodeguero, integración de soleras históricas envejecidas y la construcción de la nueva planta hotelera.</p>
+        <p class="lang-en">Comprehensive capital investment aimed at the unified acquisition of the bodega complex, integration of aged historical soleras and construction of the new hotel facility.</p>
+        
+        <div class="grid-kpis">
+          <div class="kpi-card usd">
+            <div class="kpi-title lang-es">Financiación Otorgada</div>
+            <div class="kpi-title lang-en">Financing Granted</div>
+            <div class="kpi-value">$33.000.000 USD</div>
+            <p class="lang-es" style="font-size:0.8rem; color:#64748b; margin:0;">110% del CapEx al 1% de Interés Fijo</p>
+            <p class="lang-en" style="font-size:0.8rem; color:#64748b; margin:0;">110% of CapEx at 1% Fixed Interest</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title lang-es">Plazo de Amortización</div>
+            <div class="kpi-title lang-en">Amortization Period</div>
+            <div class="kpi-value">15 Años</div>
+            <p class="lang-es" style="font-size:0.8rem; color:#64748b; margin:0;">Sin coste por seguro de cambio</p>
+            <p class="lang-en" style="font-size:0.8rem; color:#64748b; margin:0;">No exchange insurance cost</p>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-title lang-es">Umbral de Rentabilidad</div>
+            <div class="kpi-title lang-en">Profitability Threshold</div>
+            <div class="kpi-value">~3.950.000 €</div>
+            <p class="lang-es" style="font-size:0.8rem; color:#64748b; margin:0;">Punto de Equilibrio Anual Operativo</p>
+            <p class="lang-en" style="font-size:0.8rem; color:#64748b; margin:0;">Annual Operational Break-even Point</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title lang-es">Retorno de Inversión (Payback)</div>
+            <div class="kpi-title lang-en">Return on Investment (Payback)</div>
+            <div class="kpi-value">7,4 Años</div>
+            <p class="lang-es" style="font-size:0.8rem; color:#64748b; margin:0;">Amortización por flujo cruzado</p>
+            <p class="lang-en" style="font-size:0.8rem; color:#64748b; margin:0;">Amortization by cross-flow</p>
+          </div>
+        </div>
+
+        <div class="blockquote">
+          <strong class="lang-es">Tesis de Cobertura de Cambio Natural (Natural Hedging):</strong>
+          <strong class="lang-en">Natural Currency Hedging Thesis:</strong>
+          <p class="lang-es">El 90% de la facturación consolidada se genera fuera de la Eurozona. Al equilibrar los cobros internacionales en USD (o divisas fuertemente ligadas) directamente con las cuotas del crédito concedido en la misma divisa, blindamos el balance de fluctuaciones cambiarias sin incurrir en costes bancarios por derivados.</p>
+          <p class="lang-en">90% of consolidated billing is generated outside the Eurozone. By balancing international billings in USD (or strongly linked currencies) directly with loan installments in the same currency, we hedge the balance against exchange rate fluctuations without incurring banking costs for derivatives.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2 -->
+    <section>
+        <h2 class="lang-es">2. Posicionamiento de Mercado y Arquitectura de Marcas Diversificada</h2>
+        <h2 class="lang-en">2. Market Positioning and Diversified Brand Architecture</h2>
+        <p class="lang-es">Frente al ranking tradicional dominado por marcas de volumen (Carlos I, Cardenal Mendoza, Lepanto), nuestra estrategia fragmenta el portafolio en **dos identidades complementarias de alta gama**, rompiendo la confusión de categorías y maximizando los precios de salida:</p>
+        <p class="lang-en">Facing the traditional ranking dominated by volume brands (Carlos I, Cardenal Mendoza, Lepanto), our strategy fragments the portfolio into **two complementary high-end identities**, breaking category confusion and maximizing exit prices:</p>
+
+        <div class="bottle-showcase">
+            <div class="bottle-card">
+                <div class="bottle-image" style="background-image: url('images/botellaorleansborbon.png');"></div>
+                <div class="bottle-info">
+                    <h3 class="bottle-title lang-es">Brandy Solera Gran Reserva</h3>
+                    <h3 class="bottle-title lang-en">Brandy Solera Gran Reserva</h3>
+                    <p class="bottle-description lang-es">Decantador pesado de cristal con escudo real en relieve de pan de oro, líquido caoba oscuro con reflejos ambarinos.</p>
+                    <p class="bottle-description lang-en">Heavy crystal decanter with royal crest embossed in 24k gold leaf, dark mahogany liquid with amber reflections.</p>
+                </div>
+            </div>
+            <div class="bottle-card">
+                <div class="bottle-image" style="background-image: url('images/foto3.png');"></div>
+                <div class="bottle-info">
+                    <h3 class="bottle-title lang-es">Manzanilla Superior San Juan de Dios</h3>
+                    <h3 class="bottle-title lang-en">San Juan de Dios Superior Manzanilla</h3>
+                    <p class="bottle-description lang-es">Botella cilíndrica contemporánea con logo texturizado en verde oliva, líquido dorado pálido con reflejos verdes.</p>
+                    <p class="bottle-description lang-en">Contemporary cylindrical bottle with textured logo in olive green, pale golden liquid with green reflections.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="manzanilla-highlight">
+            <div class="manzanilla-badge lang-es">MANZANILLA EXCEPCIONAL</div>
+            <div class="manzanilla-badge lang-en">EXCEPTIONAL MANZANILLA</div>
+            <p class="lang-es" style="margin-top: 15px; font-weight: 600; color: var(--brand-guita);">
+                La Manzanilla San Juan de Dios es considerada una de las mejores del mundo, reconocida por su frescura, notas florales y complejidad terroir. Su posicionamiento en el mercado internacional como "la flor de la manzanilla" la convierte en un activo de culto para los amantes de los vinos de Jerez más exigentes.
+            </p>
+            <p class="lang-en" style="margin-top: 15px; font-weight: 600; color: var(--brand-guita);">
+                San Juan de Dios Manzanilla is considered one of the best in the world, recognized for its freshness, floral notes and terroir complexity. Its positioning in the international market as "the flower of manzanilla" makes it a cult asset for the most demanding Sherry wine lovers.
+            </p>
+        </div>
+
+        <div class="brand-split">
+            <div class="brand-card orleans">
+                <h3 class="title-orleans">1. Orleans Borbón — Línea Aristocrática</h3>
+                <h3 class="title-orleans lang-en">1. Orleans Borbón — Aristocratic Line</h3>
+                <p class="lang-es"><strong>Código Visual:</strong> Decantadores pesados de cristal de roca, escudo real estampado en relieve de pan de oro, etiquetado numerado a mano.</p>
+                <p class="lang-en"><strong>Visual Code:</strong> Heavy rock crystal decanters, royal crest embossed in 24k gold leaf, hand-numbered labeling.</p>
+                <p class="lang-es"><strong>Narrativa de Culto:</strong> "The Heritage of Time". Activos intergeneracionales. Destilados oscuros nobles criados bajo el influjo directo del Atlántico.</p>
+                <p class="lang-en"><strong>Cult Narrative:</strong> "The Heritage of Time". Intergenerational assets. Noble dark distillates bred under the direct influence of the Atlantic.</p>
+                <div class="price-box">
+                    <p class="lang-es">• <strong>Brandy Solera Gran Reserva:</strong> 85 € (70cl)<br>
+                    • <strong>Ron Añejo Ultra Premium (Sacristía):</strong> 95 € (70cl)</p>
+                    <p class="lang-en">• <strong>Brandy Solera Gran Reserva:</strong> 85 € (70cl)<br>
+                    • <strong>Ultra Premium Aged Rum (Sacristy):</strong> 95 € (70cl)</p>
+                </div>
+            </div>
+            
+            <div class="brand-card guita">
+                <h3 class="title-guita">2. Bodega La Guita del Grupo Estevez (San Juan de Dios) — Esencia y Origen</h3>
+                <h3 class="title-guita lang-en">2. Bodega La Guita del Grupo Estevez (San Juan de Dios) — Essence and Origin</h3>
+                <p class="lang-es"><strong>Código Visual:</strong> Vidrio de alta refracción, líneas limpias y contemporáneas, tipografía neoclásica andaluza, corcho natural expuesto.</p>
+                <p class="lang-en"><strong>Visual Code:</strong> High refraction glass, clean and contemporary lines, Andalusian neoclassical typography, exposed natural cork.</p>
+                <p class="lang-es"><strong>Narrativa de Culto:</strong> La pureza y el dinamismo del <em>terroir</em> sanluqueño, la frescura viva de la flor y la versatilidad de la fruta. Destacando nuestra Manzanilla San Juan de Dios como joya de la corona.</p>
+                <p class="lang-en"><strong>Cult Narrative:</strong> The purity and dynamism of the Sanlúcar <em>terroir</em>, the fresh vitality of the flower and the versatility of the fruit. Highlighting our San Juan de Dios Manzanilla as the crown jewel.</p>
+                <div class="price-box">
+                    <p class="lang-es">• <strong>Manzanilla San Juan de Dios (Superior):</strong> 32 € (75cl)<br>
+                    • <strong>Manzanilla Pasada En Rama:</strong> 28 € (75cl)<br>
+                    • <strong>Vinos de Jerez Seleccionados (VORS):</strong> 60 € (75cl)</p>
+                    <p class="lang-en">• <strong>San Juan de Dios Manzanilla (Superior):</strong> 32 € (75cl)<br>
+                    • <strong>Past Flor Sherry En Rama:</strong> 28 € (75cl)<br>
+                    • <strong>Selected Sherry Wines (VORS):</strong> 60 € (75cl)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="lang-es">Marca / Brand</th>
+                        <th class="lang-es">Producto / Product</th>
+                        <th class="lang-es">Target Mercado Global / Global Market</th>
+                        <th class="lang-es">Precio Bodega</th>
+                        <th class="lang-es">Precio Copa (Hilton)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="row-orleans">
+                        <td><span class="badge badge-aristocratic">Orleans Borbón</span></td>
+                        <td><strong class="lang-es">Brandy Solera Gran Reserva</strong></td>
+                        <td class="lang-es">Sibaritas y coleccionistas (Europa Central, Asia, UK)</td>
+                        <td>85 €</td>
+                        <td>18 € – 22 €</td>
+                    </tr>
+                    <tr class="row-orleans">
+                        <td><span class="badge badge-aristocratic">Orleans Borbón</span></td>
+                        <td><strong class="lang-es">Ron Añejo Ultra Premium</strong></td>
+                        <td class="lang-es">Inversores de destilados de nicho (USA, Miami)</td>
+                        <td>95 €</td>
+                        <td>20 € – 25 €</td>
+                    </tr>
+                    <tr class="row-guita">
+                        <td><span class="badge badge-guita">La Guita del Grupo Estevez</span></td>
+                        <td><strong class="lang-es">Manzanilla San Juan de Dios (Superior)</strong></td>
+                        <td class="lang-es">Alta gastronomía Estrella Michelin (Global)</td>
+                        <td>32 €</td>
+                        <td>10 € – 14 €</td>
+                    </tr>
+                    <tr class="row-guita">
+                        <td><span class="badge badge-guita">La Guita del Grupo Estevez</span></td>
+                        <td><strong class="lang-es">Manzanilla Pasada En Rama</strong></td>
+                        <td class="lang-es">Enólogos y coleccionistas (Europa, USA)</td>
+                        <td>28 €</td>
+                        <td>9 € – 12 €</td>
+                    </tr>
+                    <tr class="row-guita">
+                        <td><span class="badge badge-guita">La Guita del Grupo Estevez</span></td>
+                        <td><strong class="lang-es">Vinos de Jerez (VORS Viejos)</strong></td>
+                        <td class="lang-es">Connoisseurs (Luxury Executive Segment)</td>
+                        <td>60 €</td>
+                        <td>14 € – 18 €</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3 -->
+    <section>
+        <h2 class="lang-es">3. Canales de Distribución y Marketing Mix (Escasez e Inaccesibilidad)</h2>
+        <h2 class="lang-en">3. Distribution Channels and Marketing Mix (Scarcity and Inaccessibility)</h2>
+        <div class="channel-distribution">
+            <div class="channel-hilton">
+                <span class="lang-es">20% Escaparate Hilton</span>
+                <span class="lang-en">20% Hilton Showcase</span>
+                <br><span style="font-size:0.75rem; font-weight:normal;">Showroom Inmersivo / Immersive Showroom</span></div>
+            <div class="channel-web">
+                <span class="lang-es">30% Tráfico Web D2C</span>
+                <span class="lang-en">30% D2C Web Traffic</span>
+                <br><span style="font-size:0.75rem; font-weight:normal;">USA, Canadá y Europa / USA, Canada and Europe</span></div>
+            <div class="channel-emerging">
+                <span class="lang-es">50% Bloque Élite Digital</span>
+                <span class="lang-en">50% Elite Digital Block</span>
+                <br><span style="font-size:0.75rem; font-weight:normal;">Exclusivo China y Rusia / Exclusive China and Russia</span></div>
+        </div>
+
+        <div class="alert-scarcity">
+            <span class="badge badge-danger" style="margin-bottom:10px;">
+                <span class="lang-es">Regla de Exclusividad de Canal</span>
+                <span class="lang-en">Channel Exclusivity Rule</span>
+            </span>
+            <p class="lang-es" style="margin: 0; font-weight: bold; color: var(--accent-red);">Queda prohibida la venta en retail común, grandes superficies o vinotecas tradicionales. El acceso al producto se restringe únicamente al ecosistema Hilton Worldwide y a la compra directa con asignación de cupos en bodega.</p>
+            <p class="lang-en" style="margin: 0; font-weight: bold; color: var(--accent-red);">Sale in common retail, large surfaces or traditional wine stores is prohibited. Product access is restricted exclusively to the Hilton Worldwide ecosystem and direct purchase with cellar quota allocation.</p>
+        </div>
+
+        <h3 class="lang-es">El Embudo Inmobiliario-Digital: Hotel San Juan de Dios 4* Sup (Operado por Hilton)</h3>
+        <h3 class="lang-en">The Real Estate-Digital Funnel: San Juan de Dios 4* Sup Hotel (Operated by Hilton)</h3>
+        <p class="lang-es">Apalancándonos en el éxito y la excelente relación del hotel que ya opera Hilton en Oporto, replicamos el modelo estratégico en Sanlúcar de Barrameda para convertir el ladrillo en un motor de captación directa de clientes para la web:</p>
+        <p class="lang-en">Leveraging the success and excellent relationship of the hotel Hilton already operates in Oporto, we replicate the strategic model in Sanlúcar de Barrameda to convert brick and mortar into a direct customer acquisition engine for the web:</p>
+        <ul>
+            <li class="lang-es"><strong>Experiencia In situ:</strong> El huésped internacional duerme entre las soleras, recibe Manzanilla San Juan de Dios como bienvenida, consume botellas fraccionadas (20cl) en los minibares de las Suites y degusta coctelería con el Licor de Brandy en el Rooftop.</li>
+            <li class="lang-en"><strong>On-site Experience:</strong> The international guest sleeps among the soleras, receives San Juan de Dios Manzanilla as welcome, consumes split bottles (20cl) in Suite minibars and cocktails with Brandy Liqueur in the Rooftop.</li>
+            <li class="lang-es"><strong>Activación Hilton Honors (Cupones Digitales):</strong> El hotel funciona como point de venta indirecta. Al hacer el Check-out, los millones de miembros del programa de fidelización de Hilton reciben un código dinámico exclusivo (ej. <strong>HILTONHONORS26</strong>) que les otorga un cupón de descuento y gastos de envío bonificados para comprar en nuestra web al volver a su país de origen.</li>
+            <li class="lang-en"><strong>Hilton Honors Activation (Digital Coupons):</strong> The hotel functions as an indirect sales point. At Check-out, millions of Hilton loyalty program members receive an exclusive dynamic code (e.g. <strong>HILTONHONORS26</strong>) granting them a discount coupon and free shipping to purchase on our web when returning to their country of origin.</li>
+            <li class="lang-es"><strong>Mercados de Prestigio (China y Rusia):</strong> Se destina el 50% de la producción total a capturar el valor de las grandes fortunas de estos mercados. En China, la venta se centralizará digitalmente mediante mini-programas cerrados dentro de <strong>WeChat</strong> accesibles mediante invitation tras consumir en las firmas hoteleras VIP de Hilton de la región (Conrad, Waldorf Astoria).</li>
+            <li class="lang-en"><strong>Prestige Markets (China and Russia):</strong> 50% of total production is allocated to capture the value of the great fortunes of these markets. In China, sales will be centralized digitally through closed mini-programs within <strong>WeChat</strong>, accessible by invitation after consuming in the region's VIP Hilton hotel brands (Conrad, Waldorf Astoria).</li>
+        </ul>
+    </section>
+
+    <!-- SECCIÓN 4 -->
+    <section class="legacy-section">
+        <div class="legacy-header">
+            <h2 class="lang-es">4. Plan Financiero y Simulación de Retornos Consolidados</h2>
+            <h2 class="lang-en">4. Financial Plan and Consolidated Returns Simulation</h2>
+            <p class="lang-es">Estructura limpia y optimizada para Presidencia. Una columna por vector de beneficio sin duplicidades.</p>
+            <p class="lang-en">Clean and optimized structure for the Executive Board. One column per profit vector without duplications.</p>
+        </div>
+
+        <div class="legacy-table-container table-responsive">
+            <table class="legacy-table">
+                <thead>
+                    <tr>
+                        <th>Horizonte Temporal<br><small style="color:var(--text-muted);">Time Horizon</small></th>
+                        <th>1. Margen Neto Bodega<br><small style="color:var(--text-muted);">(Vitivinícola y Destilados)</small></th>
+                        <th>2. Retorno Operativo Hotel<br><small style="color:var(--text-muted);">(Hilton Sanlúcar)</small></th>
+                        <th>3. Margen Cajas Premium<br><small style="color:var(--text-muted);">(Custom Legacy Box)</small></th>
+                        <th style="background-color: var(--brand-aristocratic); color: white;">EBITDA Total Consolidado<br><small style="color:#e2e8f0;">(Consolidated EBITDA)</small></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-gold">Año 1 <br><small style="color:var(--text-muted); font-weight:normal;">(Lanzamiento / Launch)</small></td>
+                        <td style="font-weight: bold; color: var(--primary-color);">2.800.000 €</td>
+                        <td>1.800.000 €</td>
+                        <td style="color: var(--usd-green); font-weight: bold;">980.000 €</td>
+                        <td style="color: var(--success-green); font-weight: bold; background-color: rgba(16, 185, 129, 0.05); font-size:1.15rem;">5.580.000 €</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-gold">Año 5 <br><small style="color:var(--text-muted); font-weight:normal;">(Consolidación / Consolidation)</small></td>
+                        <td>3.450.000 €</td>
+                        <td>2.400.000 €</td>
+                        <td style="color: var(--usd-green); font-weight: bold;">1.911.000 €</td>
+                        <td style="color: var(--success-green); font-weight: bold; background-color: rgba(16, 185, 129, 0.03); font-size:1.1rem;">7.761.000 €</td>
+                    </tr>
+                    <tr class="row-total">
+                        <td class="highlight-gold">Año 10 <br><small style="color:var(--text-muted);">(Crecimiento / High Growth)</small></td>
+                        <td>4.100.000 €</td>
+                        <td>3.100.000 €</td>
+                        <td style="color: var(--usd-green); font-weight: bold;">3.087.000 €</td>
+                        <td style="color: var(--success-green); font-weight: bold; background-color: rgba(140, 118, 67, 0.1); font-size:1.1rem;">10.287.000 €</td>
+                    </tr>
+                    <tr class="row-total" style="background-color: rgba(16, 185, 129, 0.08) !important;">
+                        <td class="highlight-gold">Año 15 <br><small style="color:var(--text-muted);">(Madurez / Limit Maturity)</small></td>
+                        <td>4.600.000 €</td>
+                        <td>3.500.000 €</td>
+                        <td style="color: var(--usd-green); font-weight: bold;">3.675.000 €</td>
+                        <td style="color: var(--success-green); font-weight: bold; background-color: rgba(16, 185, 129, 0.15); font-size:1.2rem;">11.775.000 €</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="financial-note">
+            <span style="color: var(--usd-green); font-weight:bold;">Análisis de Viabilidad y Desglose de Unidades Estratégicas para Presidencia:</span>
+            <ul style="margin: 5px 0 0 0; padding-left: 20px;">
+                <li><strong>1. Margen Bodega (Vitivinícola y Destilados):</strong> Cuadrado a <strong>2.800.000 €</strong> en Año 1, basado estrictamente en una proyección de volumen físico de <strong>1.000.000 L Totales</strong> canalizados mediante venta directa hotel e internacionalización selectiva de Orleans Borbón y La Guita del Grupo Estevez.</li>
+                <li><strong>2. Retorno Operativo Hotel (Sanlúcar):</strong> Rendimiento del activo inmobiliario operado por Hilton, actuando como el ancla de estabilidad física del portfolio y embudo de marketing in situ.</li>
+                <li><strong>3. Margen Cajas Premium (Custom Legacy Box):</strong> El vector de mayor opcionalidad financiera. Gracias al acuerdo institucional directo con el <strong>fabricante oficial de habanos</strong>, el coste de los cigarros es **cero** para la sociedad, convirtiéndose en un canal puro de margen neto (70% sobre un PVP de 350€) que propulsa el EBITDA global.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5 -->
+    <section class="genesis-section">
+        <h2 class="lang-es">5. Génesis del Modelo de Negocio y Alianzas de Culto (The Cuban Connection)</h2>
+        <h2 class="lang-en">5. Business Model Genesis and Cult Alliances (The Cuban Connection)</h2>
+        <p class="lang-es">Este vector de hiper-lujo no nace de una compra de suministro tradicional, sino del desarrollo y explotación de canales institucionales y comerciales de primer nivel previamente consolidados por la dirección con el **fabricante oficial de habanos**.</p>
+        <p class="lang-en">This hyper-luxury vector does not stem from a traditional supply purchase, but from the development and exploitation of top-tier institutional and commercial channels previously consolidated by the management with the **official habanos manufacturer**.</p>
+        
+        <div class="genesis-grid">
+            <div class="genesis-block">
+                <h4 class="lang-es" style="margin:0 0 10px 0; color:var(--brand-aristocratic);">¿Por qué se integra este negocio?</h4>
+                <h4 class="lang-en" style="margin:0 0 10px 0; color:var(--brand-aristocratic);">Why integration?</h4>
+                <p class="lang-es" style="margin:0; font-size:0.95rem;">El maridaje histórico entre los destilados viejos de Jerez (sacristías) y los cigarros premium es el pilar de consumo de los clubes privados de inversión y suites presidenciales más selectas del mundo. Al paquetizar ambos elementos bajo el paraguas de <strong>Orleans Borbón</strong>, elevamos un producto de consumo a la categoría de <em>"Veblen Good"</em> (activo de estatus), justifying a 70% gross margin.</p>
+                <p class="lang-en" style="margin:0; font-size:0.95rem;">The historical pairing between aged Sherry spirits (sacristies) and premium cigars is the consumption pillar of the most select private investment clubs and presidential suites worldwide. By packaging both elements under the <strong>Orleans Borbón</strong> umbrella, we elevate a consumer product to a <em>"Veblen Good"</em> (status asset), justifying a 70% gross margin.</p>
+            </div>
+            <div class="genesis-block">
+                <h4 class="lang-es" style="margin:0 0 10px 0; color:var(--brand-guita);">Estructura del Acuerdo con el Fabricante Oficial</h4>
+                <h4 class="lang-en" style="margin:0 0 10px 0; color:var(--brand-guita);">Agreement Structure with the Official Manufacturer</h4>
+                <p class="lang-es" style="margin:0; font-size:0.95rem;">Thanks to strategic relationships built directly with the **fabricante oficial de habanos**, el coste de adquisición de los cigarros premium se reduce a <strong>cero para la bodega</strong>. Bajo este protocolo estrictamente confidencial de *co-branding inverso*, el fabricante financia su posicionamiento físico dentro de la **Custom Legacy Box**, utilizándola como escaparate de prestigio ante los clientes VIP de Hilton Worldwide y los mercados restringidos de China y Rusia.</p>
+                <p class="lang-en" style="margin:0; font-size:0.95rem;">Thanks to strategic relationships built directly with the **official habanos manufacturer**, the acquisition cost of the premium cigars is reduced to <strong>zero for the winery</strong>. Under this strictly confidential *inverse co-branding* protocol, the manufacturer finances its physical placement inside the **Custom Legacy Box**, using it as a prestige showcase for Hilton Worldwide VIP guests and restricted markets in China and Russia.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-text">
+            <p class="copyright">&copy; Propfastinvest Group Ltd. 2026. All rights reserved.</p>
+            <p>Estrategia de Co-Branding y Monetización de Activos Relacionales. Documento de Trabajo Estrictamente Confidencial — Proyecto La Guita del Grupo Estevez & Orleans Borbón.</p>
+        </div>
+        <img src="images/logopropfast.png" alt="Propfastinvest Group Ltd. Logo" class="footer-logo">
+    </div>
+</footer>
+
+<script>
+    function toggleLanguage() {
+        document.body.classList.toggle('en');
+    }
+
+    function playVideo() {
+        const video = document.getElementById('mainVideo');
+        const container = document.getElementById('videoContainer');
+        
+        if (video.paused) {
+            video.play()
+                .then(() => {
+                    container.classList.remove('paused');
+                    container.classList.add('playing');
+                })
+                .catch(error => {
+                    console.log('Error al reproducir el video:', error);
+                });
+        }
+    }
+
+    // Event listener para cuando el video termina
+    document.getElementById('mainVideo').addEventListener('ended', function() {
+        const container = document.getElementById('videoContainer');
+        container.classList.remove('playing');
+        container.classList.add('paused');
+    });
+</script>
+
+</body>
+</html>
